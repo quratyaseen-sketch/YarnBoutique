@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Crochet Handmade</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Playfair Display', serif;
+background:#f5eee6;
+color:#4b2e2e;
+text-align:center;
+}
+
+header{
+background:#6f4e37;
+color:white;
+padding:30px;
+}
+
+h1{
+font-family:'Pacifico', cursive;
+font-size:45px;
+margin:0;
+}
+
+.products{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+padding:40px 20px;
+}
+
+.card{
+background:white;
+width:260px;
+margin:15px;
+padding:15px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card img{
+width:100%;
+border-radius:15px;
+height:200px;
+object-fit:cover;
+}
+
+button{
+background:#6f4e37;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:25px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#4b2e2e;
+}
+
+/* FORM POPUP */
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+}
+
+.modal-content{
+background:white;
+width:90%;
+max-width:400px;
+margin:80px auto;
+padding:20px;
+border-radius:15px;
+text-align:left;
+}
+
+input, textarea, select{
+width:100%;
+padding:8px;
+margin:8px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+.close{
+float:right;
+cursor:pointer;
+font-size:20px;
+}
+
+footer{
+background:#6f4e37;
+color:white;
+padding:15px;
+margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Crochet Handmade 🤎</h1>
+<p>Handmade with Love 🧶</p>
+</header>
+
+<section class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1601379327928-bedfaf9da2d9">
+<h3>Crochet Keychain</h3>
+<button onclick="openForm('Crochet Keychain')">Order Now</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1581338834647-b0fb40704e21">
+<h3>Crochet Muffler</h3>
+<button onclick="openForm('Crochet Muffler')">Order Now</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf">
+<h3>Crochet Gloves</h3>
+<button onclick="openForm('Crochet Gloves')">Order Now</button>
+</div>
+
+</section>
+
+<!-- ORDER FORM -->
+<div id="orderForm" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeForm()">&times;</span>
+
+<h3>Order Details</h3>
+
+<form onsubmit="submitOrder(event)">
+<input type="text" id="product" readonly>
+
+<label>Full Name:</label>
+<input type="text" required>
+
+<label>Phone Number:</label>
+<input type="tel" required>
+
+<label>Address:</label>
+<textarea required></textarea>
+
+<label>Quantity:</label>
+<select>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+</select>
+
+<button type="submit">Submit Order</button>
+</form>
+
+</div>
+</div>
+
+<footer>
+<p>📞 Contact: 6005099710</p>
+</footer>
+
+<script>
+function openForm(product){
+document.getElementById("orderForm").style.display="block";
+document.getElementById("product").value = product;
+}
+
+function closeForm(){
+document.getElementById("orderForm").style.display="none";
+}
+
+function submitOrder(event){
+event.preventDefault();
+alert("Order Submitted Successfully! 🤎 We will contact you soon.");
+document.getElementById("orderForm").style.display="none";
+}
+</script>
+
+</body>
+</html>
